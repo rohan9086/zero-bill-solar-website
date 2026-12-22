@@ -176,6 +176,24 @@ footer a:hover{color:#fff}
   .mb-wa{background:#1faa55;color:#fff}
   .mb-calc{background:var(--navy);color:#fff}
 }
+
+.gen-ticker{margin-top:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 16px;font-size:13.5px;color:#dbe7f8;text-align:center}
+.gen-ticker b{color:var(--gold2);font-family:'Archivo'}
+.ba-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.ba-card{border-radius:18px;padding:30px 28px;border:1.5px solid var(--line);background:var(--card)}
+.ba-after{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ba-tag{font-family:'IBM Plex Mono';font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b03a3a}
+.ba-tag.gold{color:var(--gold2)}
+.ba-amt{font-family:'Archivo';font-weight:800;font-size:clamp(40px,5vw,58px);color:var(--navy);line-height:1.05;margin:10px 0 4px}
+.ba-after .ba-amt{color:#fff}
+.ba-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.ba-after .ba-sub{color:#bcd2ee}
+.ba-rows{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.ba-after .ba-rows{border-top-color:rgba(255,255,255,.16)}
+.ba-mid{display:grid;place-items:center;font-size:30px;color:var(--gold);font-weight:800}
+.ba-range{width:100%;accent-color:var(--gold);height:36px;cursor:pointer;margin-top:22px}
+.ba-note{text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:860px){.ba-wrap{grid-template-columns:1fr}.ba-mid{transform:rotate(90deg);padding:2px 0}}
 </style>
 </head>
 <body>
@@ -226,7 +244,13 @@ footer a:hover{color:#fff}
         <div class="calc-cell"><b class="gold" id="subOut">₹78,000</b><span>Govt Subsidy</span></div>
         <div class="calc-cell"><b id="saveOut">₹36,000</b><span>Yearly Savings*</span></div>
       </div>
+      <div class="calc-grid" style="margin-top:0">
+        <div class="calc-cell"><b id="panelOut">6</b><span>Panels Approx</span></div>
+        <div class="calc-cell"><b id="roofOut">300 sq ft</b><span>Roof Needed</span></div>
+        <div class="calc-cell"><b class="gold" id="emiOut">—</b><span>EMI / Month*</span></div>
+      </div>
       <a class="btn btn-gold" id="calcWa" href="#" target="_blank" rel="noopener">Get This Size Quoted on WhatsApp</a>
+      <div class="gen-ticker" id="genTicker"></div>
       <div class="note">*Estimate only — actual savings depend on roof, load and discom slab. The free survey gives you the exact numbers.</div>
     </div>
   </div>
@@ -235,6 +259,37 @@ footer a:hover{color:#fff}
 <div class="strip"><div class="wrap">
   <span>PM Surya Ghar</span><i>◆</i><span>Waaree Panels</span><i>◆</i><span>Net Metering</span><i>◆</i><span>Home + Commercial</span><i>◆</i><span>Free Site Survey</span>
 </div></div>
+
+
+<!-- BEFORE / AFTER -->
+<section class="sec" style="padding-top:56px;padding-bottom:10px"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Before / After</span>
+    <h2>Drag The Slider. Watch The Bill Die.</h2>
+    <p>Left: a normal home's monthly bill. Right: the same home after rooftop solar with net-metering.</p>
+  </div>
+  <div class="ba-wrap reveal">
+    <div class="ba-card ba-before">
+      <div class="ba-tag">Without Solar</div>
+      <div class="ba-amt" id="baBeforeAmt">₹3,000</div>
+      <div class="ba-sub">every month, forever — and rising</div>
+      <div class="ba-rows"><span>Units used</span><b>~430</b></div>
+      <div class="ba-rows"><span>From your roof</span><b>0</b></div>
+      <div class="ba-rows"><span>Subsidy</span><b>₹0</b></div>
+    </div>
+    <div class="ba-mid">➜</div>
+    <div class="ba-card ba-after">
+      <div class="ba-tag gold">With Zero Bill Solar</div>
+      <div class="ba-amt" id="baAfterAmt">₹0</div>
+      <div class="ba-sub">daytime power from your own roof</div>
+      <div class="ba-rows"><span>Units generated</span><b id="baUnits">~420 / month</b></div>
+      <div class="ba-rows"><span>Extra units to grid</span><b>Net-metered</b></div>
+      <div class="ba-rows"><span>Govt subsidy</span><b id="baSub">₹78,000</b></div>
+    </div>
+  </div>
+  <input type="range" id="baRange" min="500" max="15000" step="250" value="3000" class="ba-range">
+  <div class="ba-note">Slide to your monthly bill — both cards update. Estimates; exact numbers in the free survey.</div>
+</div></section>
 
 <!-- SUBSIDY -->
 <section class="sec" id="subsidy"><div class="wrap">
@@ -439,6 +494,44 @@ document.getElementById('quoteForm').addEventListener('submit',function(e){
   window.open('https://wa.me/919548595485?text='+encodeURIComponent(msg),'_blank');
 });
 document.getElementById('year').textContent=new Date().getFullYear();
+// calculator extras: panels, roof, EMI estimate, live generation ticker
+function kwFor(bill){return bill<=1200?1:bill<=2200?2:bill<=4200?3:bill<=6500?5:bill<=9500?7:10}
+function subFor(kw){return kw===1?30000:kw===2?60000:78000}
+var baseCalc=calc;
+calc=function(){
+  baseCalc();
+  var kw=kwFor(+range.value);
+  document.getElementById('panelOut').textContent=Math.round(kw*1000/550);
+  document.getElementById('roofOut').textContent=(kw*100)+' sq ft';
+  var net=Math.max(kw*65000-subFor(kw),0);
+  var emi=Math.round(net*0.011/10)*10;
+  document.getElementById('emiOut').textContent=fmt(emi);
+  ticker(kw);
+};
+range.removeEventListener('input',baseCalc);
+range.addEventListener('input',calc);
+function ticker(kw){
+  var now=new Date(),ist=new Date(now.getTime()+(5.5*60+now.getTimezoneOffset())*60000);
+  var hr=ist.getHours()+ist.getMinutes()/60;
+  var frac=Math.max(0,Math.min(1,(hr-7)/10));
+  var units=(kw*4.2*frac).toFixed(1);
+  var el=document.getElementById('genTicker');
+  if(hr<7||hr>17){el.innerHTML='☀️ A '+kw+' kW roof generates about <b>'+(kw*4.2).toFixed(0)+' units a day</b> in Rajasthan sun — free, every day.'}
+  else{el.innerHTML='☀️ By this time today, a '+kw+' kW roof in Rajasthan has already generated about <b>'+units+' units</b> — worth roughly <b>'+fmt(Math.round(units*7))+'</b>.'}
+}
+calc();
+// before / after slider
+var ba=document.getElementById('baRange');
+function baCalc(){
+  var bill=+ba.value,kw=kwFor(bill);
+  document.getElementById('baBeforeAmt').textContent=fmt(bill);
+  document.getElementById('baAfterAmt').textContent=fmt(Math.max(Math.round(bill*0.04/10)*10,0));
+  document.getElementById('baUnits').textContent='~'+Math.round(kw*140)+' / month';
+  document.getElementById('baSub').textContent=fmt(subFor(kw));
+  ba.previousElementSibling;
+}
+ba.addEventListener('input',baCalc);baCalc();
+
 </script>
 </body>
 </html>
