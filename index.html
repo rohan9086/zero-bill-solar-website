@@ -201,6 +201,19 @@ body{background:#fff}
 .cities .sun-mini{display:none}
 .foot-big{font-size:clamp(36px,5.4vw,72px);font-weight:700}
 @media(max-width:860px){.hero h1{font-size:13vw}.hero-inner{padding-top:48px;padding-bottom:48px}}
+
+/* hero video */
+.hero{background:#fdf9ec}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,249,236,.94) 0%,rgba(253,249,236,.78) 42%,rgba(253,249,236,.12) 72%,rgba(253,249,236,0) 100%)}
+.hero-inner{padding-top:96px;padding-bottom:84px}
+.hero-foot{background:rgba(253,249,236,.85)}
+.hv-mobile{display:none}
+@media(max-width:860px){
+  .hv-desktop{display:none}.hv-mobile{display:block}
+  .hero-shade{background:linear-gradient(180deg,rgba(253,249,236,.92) 0%,rgba(253,249,236,.72) 46%,rgba(253,249,236,.08) 78%)}
+  .hero-inner{padding-top:52px;padding-bottom:120px}
+}
 </style>
 </head>
 <body>
@@ -220,6 +233,9 @@ body{background:#fff}
 
 <!-- HERO : animated sun -->
 <section class="hero" id="hero">
+  <video class="hero-video hv-desktop" autoplay muted loop playsinline poster="img/hero-poster.jpg"><source src="video/hero-desktop.mp4" type="video/mp4"></video>
+  <video class="hero-video hv-mobile" autoplay muted loop playsinline poster="img/hero-poster.jpg"><source src="video/hero-mobile.mp4" type="video/mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="sun-wrap" id="sunWrap" aria-hidden="true">
     <div class="sun-rays"></div>
     <div class="sun-disc"></div>
