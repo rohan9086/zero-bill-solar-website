@@ -211,6 +211,18 @@ footer a:hover{color:#fff}
   .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.38) 38%,rgba(255,255,255,0) 62%)}
   .hero-grid{flex:1}
 }
+
+/* ===== BEST MOBILE HERO: full-screen video, text at bottom ===== */
+@media(max-width:860px){
+  .hero{min-height:100svh}
+  .hero-video{object-position:center 22%}
+  .hero-shade{background:linear-gradient(180deg,rgba(7,26,56,.18) 0%,rgba(7,26,56,0) 34%,rgba(7,26,56,.55) 68%,rgba(7,26,56,.92) 100%)}
+  .hero-grid{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:96px}
+  .hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .hero p.lead,.hero .lead{color:#ffe9bb}
+  .hero .eyebrow{color:#ffd75e}
+  .hero-meta span{background:rgba(7,26,56,.55);border-color:rgba(255,215,94,.45);color:#ffe9bb}
+}
 </style>
 </head>
 <body>
