@@ -203,6 +203,14 @@ footer a:hover{color:#fff}
 .hv-mobile{display:none}
 @media(max-width:860px){.hv-desktop{display:none}.hv-mobile{display:block}
 .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.45) 52%,rgba(255,255,255,.02) 84%)}}
+
+/* mobile video visibility */
+@media(max-width:860px){
+  .hero{min-height:100svh;display:flex;flex-direction:column}
+  .hero-video{object-position:center 30%}
+  .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.38) 38%,rgba(255,255,255,0) 62%)}
+  .hero-grid{flex:1}
+}
 </style>
 </head>
 <body>
